@@ -1,0 +1,17 @@
+{
+  "name": "sortable",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://learn.zone01kisumu.ke/git/odvalery/sortable.git"
+  },
+  "keywords": [],
+  "authors": "Valery Odinga, Clinton Otieno, Dixon Osure",
+  "license": "ISC",
+  "type": "module"
+}
