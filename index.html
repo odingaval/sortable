@@ -3,10 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sortable</title>
+    <link rel="stylesheet" href="style.css">
+    <title>Evil-hub | Superhero data hub</title>
 </head>
 <body>
-    
+    <!-- header -->
+    <header>Evil-hub</header>
+
+    <!-- search -->
+    <div>
+        <input type="text" placeholder="Type to search...">
+        <button>Search</button>
+    </div>
+
+    <!-- table -->
+     <table>
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Power stats</th>
+                <th>More</th>
+            </tr>
+        </thead>
+     </table>
+
+    <!-- pagination -->
+        <div>
+            <button id="prev">Prev</button>
+            <span id="page-info">Page 1 of 10</span>
+            <button id="next">Next</button>
+        </div>
+
+    <!-- scripts -->
     <script src="js/main.js"></script>
 </body>
 </html>
