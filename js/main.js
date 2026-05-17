@@ -38,6 +38,7 @@ function render() {
   const filteredHeroes = filterHeroes();
   const sortedHeroes = sortHeroes(filteredHeroes);
   const chunk = paginateData(sortedHeroes, state.pageSize, state.currentPage);
+  renderHeaders(render);
   renderRows(chunk);
   updatePaginationUI(filteredHeroes);
 }
@@ -68,7 +69,6 @@ function setupEventListeners() {
 
 async function init() {
   state.heroes = await fetchHeroes();
-  renderHeaders(render);
   setupSearch(render);
   setupEventListeners();
   render();
