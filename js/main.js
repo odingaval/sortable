@@ -38,6 +38,7 @@ function render() {
   const filteredHeroes = filterHeroes();
   const sortedHeroes = sortHeroes(filteredHeroes);
   const chunk = paginateData(sortedHeroes, state.pageSize, state.currentPage);
+  renderHeaders();
   renderRows(chunk);
   updatePaginationUI(filteredHeroes);
 }
@@ -64,11 +65,29 @@ function setupEventListeners() {
     state.currentPage = 1;
     render();
   });
+
+  // Table header click event listener for sorting
+  document.getElementById("head").addEventListener("click", (e) => {
+    const th = e.target.closest("th");
+    if (!th || !th.classList.contains("sortable")) return;
+
+    const key = th.dataset.key;
+    if (!key) return;
+
+    if (state.sortColumn === key) {
+      state.sortDirection = state.sortDirection === "asc" ? "desc" : "asc";
+    } else {
+      state.sortColumn = key;
+      state.sortDirection = "asc";
+    }
+
+    state.currentPage = 1;
+    render();
+  });
 }
 
 async function init() {
   state.heroes = await fetchHeroes();
-  renderHeaders();
   setupSearch(render);
   setupEventListeners();
   render();
