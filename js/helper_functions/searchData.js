@@ -1,13 +1,25 @@
-import { state } from "./state.js";
+import { state } from "../state.js";
 
 export function filterHeroes() {
-  if (!state.searchTerm) {
+  const term = state.searchTerm
+    .trim()
+    .toLowerCase();
+
+  if (!term) {
     return state.heroes;
   }
+
   return state.heroes.filter(hero => {
     return hero.name
       .toLowerCase()
-      .includes(state.searchTerm.toLowerCase());
+      .includes(term);
   });
 }
 
+export function setupSearch(render) {
+  const input = document.querySelector("#search");
+  input.addEventListener("input", event => {
+    state.searchTerm = event.target.value;
+    render();
+  });
+}
