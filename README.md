@@ -48,11 +48,7 @@ Through the completion of this hit-list, the following skills were honed:
 
 1. Clone this repository to your local machine:
    ```bash
-<<<<<<< HEAD
-   git clone <your-repo-url>
-=======
    git clone https://learn.zone01kisumu.ke/git/odvalery/sortable.git
->>>>>>> 221834c (DOCS/README.MD: Add the main documentation of the project)
    ```
 2. Navigate into the project directory:
    ```bash
