@@ -26,8 +26,15 @@
 
     <!-- pagination -->
         <div>
+            <select id="page-size">
+                <option value="10">10 per page</option>
+                <option value="20" selected>20 per page</option>
+                <option value="50">50 per page</option>
+                <option value="100">100 per page</option>
+                <option value="all">All</option>
+            </select>
             <button id="prev">Prev</button>
-            <span id="page-info">Page 1 of 10</span>
+            <span id="page-info">Page 1</span>
             <button id="next">Next</button>
         </div>
 
