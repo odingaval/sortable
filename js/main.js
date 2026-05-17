@@ -1,6 +1,7 @@
 import { state } from "./state.js";
 import { fetchHeroes } from "./helper_functions/fetchData.js";
 import { paginateData } from "./helper_functions/paginateData.js";
+import { sortHeroes } from "./helper_functions/sortData.js";
 import {
   filterHeroes,
   setupSearch
@@ -16,10 +17,10 @@ function updatePaginationUI(filteredHeroes) {
   const nextBtn = document.getElementById("next");
 
   if (state.pageSize === 'all' || filteredHeroes.length === 0) {
-      pageInfo.textContent = filteredHeroes.length === 0 ? 'No results' : 'All heroes';
-      prevBtn.disabled = true;
-      nextBtn.disabled = true;
-      return;
+    pageInfo.textContent = filteredHeroes.length === 0 ? 'No results' : 'All heroes';
+    prevBtn.disabled = true;
+    nextBtn.disabled = true;
+    return;
   }
 
   const totalPages = Math.ceil(filteredHeroes.length / parseInt(state.pageSize, 10));
@@ -35,7 +36,8 @@ function updatePaginationUI(filteredHeroes) {
 
 function render() {
   const filteredHeroes = filterHeroes();
-  const chunk = paginateData(filteredHeroes, state.pageSize, state.currentPage);
+  const sortedHeroes = sortHeroes(filteredHeroes);
+  const chunk = paginateData(sortedHeroes, state.pageSize, state.currentPage);
   renderRows(chunk);
   updatePaginationUI(filteredHeroes);
 }
