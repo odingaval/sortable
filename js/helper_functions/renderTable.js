@@ -1,4 +1,5 @@
 import { columns, getHeroValue } from "./utils.js";
+import { openModal } from "./modal.js";
 
 export function renderHeaders() {
   const thead = document.getElementById("head");
@@ -19,6 +20,9 @@ export function renderRows(heroes) {
   tbody.innerHTML = "";
   heroes.forEach(hero => {
     const tr = document.createElement("tr");
+    tr.addEventListener("click", () => {
+      openModal(hero);
+    });
     columns.forEach(column => {
       const td = document.createElement("td");
       const value = getHeroValue(hero, column.key);

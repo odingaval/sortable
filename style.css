@@ -1,5 +1,321 @@
 /* base styles */
 
+
 /* table styles */
+/* =========================
+   TABLE CONTAINER
+========================= */
+table {
+    width: 95%;
+    margin: 2rem auto;
+    border-collapse: collapse;
+
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+
+    border-radius: 5px;
+    overflow: hidden;
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.08);
+
+    font-family: inherit;
+}
+
+/* =========================
+   TABLE HEADER
+========================= */
+thead {
+    background: linear-gradient(135deg,
+            #e27029,
+            #df4632);
+
+    color: white;
+}
+
+th {
+    padding: 1rem;
+    text-align: left;
+
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+/* =========================
+   TABLE BODY
+========================= */
+tbody tr {
+    border-bottom: 1px solid #e5e7eb;
+
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease;
+
+    cursor: pointer;
+}
+
+tbody tr:nth-child(even) {
+    background: #f9fafb;
+}
+
+tbody tr:hover {
+    background: #dbeafe;
+    transform: scale(1.01);
+}
+
+/* =========================
+   TABLE CELLS
+========================= */
+td {
+    padding: 1rem;
+    color: #374151;
+    font-size: 0.95rem;
+    vertical-align: middle;
+}
+
+/* =========================
+   HERO IMAGE
+========================= */
+table img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+
+    border-radius: 12px;
+
+    border: 2px solid white;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.15);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+tbody tr:hover img {
+    transform: scale(1.08);
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+/* =========================
+   SCROLLABLE ON MOBILE
+========================= */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+
+    table {
+        width: 100%;
+        font-size: 0.85rem;
+    }
+
+    th,
+    td {
+        padding: 0.75rem;
+    }
+
+    table img {
+        width: 50px;
+        height: 50px;
+    }
+}
 
 /* general styles */
+
+/* modal styles */
+/* =========================
+   MODAL OVERLAY
+========================= */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 10, 20, 0.78);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    z-index: 1000;
+
+    opacity: 1;
+    transition: opacity 0.25s ease;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* =========================
+   MODAL CARD
+========================= */
+.modal-content {
+    width: min(950px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+
+    background: linear-gradient(145deg,
+            #ffffff,
+            #f3f4f8);
+
+    border-radius: 24px;
+    padding: 2rem;
+    position: relative;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(255, 255, 255, 0.08);
+
+    animation: modalPop 0.25s ease;
+}
+
+/* custom scrollbar */
+.modal-content::-webkit-scrollbar {
+    width: 10px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+    background: #c7c9d3;
+    border-radius: 999px;
+}
+
+/* =========================
+   CLOSE BUTTON
+========================= */
+#close-modal {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #111827;
+    color: white;
+
+    font-size: 1.1rem;
+    cursor: pointer;
+
+    display: grid;
+    place-items: center;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+#close-modal:hover {
+    background: #ef4444;
+    transform: rotate(90deg) scale(1.05);
+}
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+#modal-body h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #111827;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+#modal-body h3 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+
+    padding-bottom: 0.5rem;
+
+    border-bottom: 2px solid #e5e7eb;
+
+    color: #2563eb;
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#modal-body p {
+    margin-bottom: 0.85rem;
+    color: #374151;
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+#modal-body strong {
+    color: #111827;
+}
+
+/* =========================
+   HERO IMAGE
+========================= */
+.modal-content img {
+    width: 100%;
+    max-width: 340px;
+    height: 340px;
+    object-fit: cover;
+
+    border-radius: 18px;
+
+    display: block;
+    margin: 0 auto 1.8rem;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.25);
+
+    border: 4px solid white;
+}
+
+/* =========================
+   POWERSTATS
+========================= */
+.powerstats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+    color: white;
+}
+
+.powerstats p {
+    flex: 1;
+    background: #607ded;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    text-align: center;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+    .modal-content {
+        padding: 1.25rem;
+        border-radius: 18px;
+    }
+
+    #modal-body h2 {
+        font-size: 2rem;
+    }
+
+    .modal-content img {
+        height: 280px;
+    }
+}

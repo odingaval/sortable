@@ -1,6 +1,7 @@
 import { state } from "./state.js";
 import { fetchHeroes } from "./helper_functions/fetchData.js";
 import { paginateData } from "./helper_functions/paginateData.js";
+import { setupModal } from "./helper_functions/modal.js";
 import {
   filterHeroes,
   setupSearch
@@ -66,6 +67,7 @@ function setupEventListeners() {
 
 async function init() {
   state.heroes = await fetchHeroes();
+  setupModal();
   renderHeaders();
   setupSearch(render);
   setupEventListeners();
