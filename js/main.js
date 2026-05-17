@@ -2,38 +2,48 @@ import { state } from "./state.js";
 import { fetchHeroes } from "./helper_functions/fetchData.js";
 import { paginateData } from "./helper_functions/paginateData.js";
 import {
+  filterHeroes,
+  setupSearch
+} from "./helper_functions/searchData.js";
+import {
   renderHeaders,
   renderRows
 } from "./helper_functions/renderTable.js";
 
-function updatePaginationUI() {
+function updatePaginationUI(filteredHeroes) {
   const pageInfo = document.getElementById("page-info");
   const prevBtn = document.getElementById("prev");
   const nextBtn = document.getElementById("next");
-  
-  if (state.pageSize === 'all' || state.heroes.length === 0) {
-      pageInfo.textContent = `All heroes`;
+
+  if (state.pageSize === 'all' || filteredHeroes.length === 0) {
+      pageInfo.textContent = filteredHeroes.length === 0 ? 'No results' : 'All heroes';
       prevBtn.disabled = true;
       nextBtn.disabled = true;
       return;
   }
-  
-  const totalPages = Math.ceil(state.heroes.length / parseInt(state.pageSize, 10));
+
+  const totalPages = Math.ceil(filteredHeroes.length / parseInt(state.pageSize, 10));
+
+  if (state.currentPage > totalPages) {
+    state.currentPage = totalPages || 1;
+  }
+
   pageInfo.textContent = `Page ${state.currentPage} of ${totalPages}`;
-  
   prevBtn.disabled = state.currentPage <= 1;
   nextBtn.disabled = state.currentPage >= totalPages;
 }
 
 function render() {
-  const chunk = paginateData(state.heroes, state.pageSize, state.currentPage);
+  const filteredHeroes = filterHeroes();
+  const chunk = paginateData(filteredHeroes, state.pageSize, state.currentPage);
   renderRows(chunk);
-  updatePaginationUI();
+  updatePaginationUI(filteredHeroes);
 }
 
 function setupEventListeners() {
   document.getElementById("next").addEventListener("click", () => {
-    const totalPages = Math.ceil(state.heroes.length / parseInt(state.pageSize, 10));
+    const filteredHeroes = filterHeroes();
+    const totalPages = Math.ceil(filteredHeroes.length / parseInt(state.pageSize, 10));
     if (state.currentPage < totalPages) {
       state.currentPage++;
       render();
@@ -49,7 +59,7 @@ function setupEventListeners() {
 
   document.getElementById("page-size").addEventListener("change", (e) => {
     state.pageSize = e.target.value;
-    state.currentPage = 1; // Reset to page 1 on resize
+    state.currentPage = 1;
     render();
   });
 }
@@ -57,6 +67,7 @@ function setupEventListeners() {
 async function init() {
   state.heroes = await fetchHeroes();
   renderHeaders();
+  setupSearch(render);
   setupEventListeners();
   render();
 }
