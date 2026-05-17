@@ -3,7 +3,7 @@ import { columns, getHeroValue } from "./utils.js";
 
 /**
  * Renders clickable table headers. Clicking a header sets state.sortColumn
- * and triggers a re-render.
+ * and toggles state.sortDirection on consecutive clicks, then re-renders.
  *
  * @param {Function} render - The render callback to call after sort change.
  */
@@ -19,7 +19,14 @@ export function renderHeaders(render) {
         th.style.cursor = "pointer";
 
         th.addEventListener("click", () => {
-            state.sortColumn = column.key;
+            if (state.sortColumn === column.key) {
+                // Same column clicked again — toggle direction
+                state.sortDirection = state.sortDirection === "asc" ? "desc" : "asc";
+            } else {
+                // New column — sort ascending first
+                state.sortColumn = column.key;
+                state.sortDirection = "asc";
+            }
             state.currentPage = 1;
             render();
         });
