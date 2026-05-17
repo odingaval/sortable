@@ -1,5 +1,6 @@
 import { columns, getHeroValue } from "./utils.js";
 import { openModal } from "./modal.js";
+import { state } from "../state.js";
 
 export function renderHeaders() {
   const thead = document.getElementById("head");
@@ -10,6 +11,19 @@ export function renderHeaders() {
   columns.forEach(column => {
     const th = document.createElement("th");
     th.textContent = column.label;
+    th.dataset.key = column.key;
+    
+    // Icon column is not sortable
+    if (column.key !== "image") {
+      th.classList.add("sortable");
+      
+      // If this is the active sorted column, add indicators
+      if (column.key === state.sortColumn) {
+        th.classList.add("sort-active");
+        th.classList.add(`sort-${state.sortDirection}`);
+      }
+    }
+    
     row.appendChild(th);
   });
   thead.appendChild(row);
@@ -36,6 +50,11 @@ export function renderRows(heroes) {
         `;
       } else {
         td.textContent = value || "-";
+        
+        // Add dynamic alignment classes for standards-compliant styling
+        if (column.key === "alignment" && value) {
+          td.classList.add(`alignment-${value.toLowerCase()}`);
+        }
       }
       tr.appendChild(td);
     });

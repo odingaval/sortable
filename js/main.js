@@ -1,6 +1,7 @@
 import { state } from "./state.js";
 import { fetchHeroes } from "./helper_functions/fetchData.js";
 import { paginateData } from "./helper_functions/paginateData.js";
+import { sortHeroes } from "./helper_functions/sortData.js";
 import { setupModal } from "./helper_functions/modal.js";
 import {
   filterHeroes,
@@ -17,10 +18,10 @@ function updatePaginationUI(filteredHeroes) {
   const nextBtn = document.getElementById("next");
 
   if (state.pageSize === 'all' || filteredHeroes.length === 0) {
-      pageInfo.textContent = filteredHeroes.length === 0 ? 'No results' : 'All heroes';
-      prevBtn.disabled = true;
-      nextBtn.disabled = true;
-      return;
+    pageInfo.textContent = filteredHeroes.length === 0 ? 'No results' : 'All heroes';
+    prevBtn.disabled = true;
+    nextBtn.disabled = true;
+    return;
   }
 
   const totalPages = Math.ceil(filteredHeroes.length / parseInt(state.pageSize, 10));
@@ -36,7 +37,9 @@ function updatePaginationUI(filteredHeroes) {
 
 function render() {
   const filteredHeroes = filterHeroes();
-  const chunk = paginateData(filteredHeroes, state.pageSize, state.currentPage);
+  const sortedHeroes = sortHeroes(filteredHeroes);
+  const chunk = paginateData(sortedHeroes, state.pageSize, state.currentPage);
+  renderHeaders();
   renderRows(chunk);
   updatePaginationUI(filteredHeroes);
 }
@@ -60,6 +63,25 @@ function setupEventListeners() {
 
   document.getElementById("page-size").addEventListener("change", (e) => {
     state.pageSize = e.target.value;
+    state.currentPage = 1;
+    render();
+  });
+
+  // Table header click event listener for sorting
+  document.getElementById("head").addEventListener("click", (e) => {
+    const th = e.target.closest("th");
+    if (!th || !th.classList.contains("sortable")) return;
+
+    const key = th.dataset.key;
+    if (!key) return;
+
+    if (state.sortColumn === key) {
+      state.sortDirection = state.sortDirection === "asc" ? "desc" : "asc";
+    } else {
+      state.sortColumn = key;
+      state.sortDirection = "asc";
+    }
+
     state.currentPage = 1;
     render();
   });
