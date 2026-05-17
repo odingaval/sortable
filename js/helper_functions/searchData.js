@@ -128,11 +128,22 @@ export function filterHeroes() {
     });
 }
 
+function debounce(func, wait) {
+    let timeout;
+    return function (...args) {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => func.apply(this, args), wait);
+    };
+}
+
 export function setupSearch(render) {
     const input = document.querySelector("#search");
-    input.addEventListener("input", event => {
+
+    const handleInput = debounce((event) => {
         state.searchTerm = event.target.value;
         state.currentPage = 1;
         render();
-    });
+    }, 250); // 250ms debounce for better performance while typing
+
+    input.addEventListener("input", handleInput);
 }
