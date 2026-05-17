@@ -68,7 +68,7 @@ function setupEventListeners() {
 
 async function init() {
   state.heroes = await fetchHeroes();
-  renderHeaders();
+  renderHeaders(render);
   setupSearch(render);
   setupEventListeners();
   render();
