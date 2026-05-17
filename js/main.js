@@ -4,14 +4,21 @@ import {
   renderHeaders,
   renderRows
 } from "./helper_functions/renderTable.js";
+import {
+  filterHeroes,
+  setupSearch
+} from "./helper_functions/searchData.js";
+
 
 function render() {
-  renderRows(state.heroes);
+  const filteredHeroes = filterHeroes();
+  renderRows(filteredHeroes);
 }
 
 async function init() {
   state.heroes = await fetchHeroes();
   renderHeaders();
+  setupSearch(render);
   render();
 }
 
