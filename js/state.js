@@ -4,5 +4,6 @@ export const state = {
   pageSize: 20,
   sortColumn: "name",
   sortDirection: "asc",
-  searchTerm: ""
+  searchTerm: "",
+  selectedHero: null
 };

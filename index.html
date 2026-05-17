@@ -4,38 +4,83 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Evil-hub | Superhero data hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <title>Evil-hub | Superhuman hub</title>
 </head>
 <body>
-    <!-- header -->
-    <header>Evil-hub</header>
+    <div class="dashboard">
 
-    <!-- search -->
-    <div>
-        <input id="search" type="text" placeholder="Type to search...">
-    </div>
-
-    <!-- table -->
-     <table>
-        <thead id="head">
-        </thead>
-        <tbody>
-        </tbody>
-     </table>
-
-    <!-- pagination -->
-        <div>
-            <select id="page-size">
-                <option value="10">10 per page</option>
-                <option value="20" selected>20 per page</option>
-                <option value="50">50 per page</option>
-                <option value="100">100 per page</option>
-                <option value="all">All</option>
-            </select>
-            <button id="prev">Prev</button>
-            <span id="page-info">Page 1</span>
-            <button id="next">Next</button>
+        <div id="modal" class="modal hidden">
+            <div class="modal-content">
+                <button id="close-modal">
+                    ✕
+                </button>
+                <div id="modal-body"></div>
+            </div>
         </div>
+
+        <!-- header -->
+        <header>
+            <div class="logo">
+                <span class="pulse"></span>
+                <h1>EVIL-HUB</h1>
+            </div>
+            <p class="subtitle">Global Superhuman Tactical Intelligence Database</p>
+        </header>
+
+        <!-- controls bar -->
+        <div class="controls-bar">
+            <!-- search wrapper -->
+            <div class="search-wrapper">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input id="search" type="text" placeholder="Search target by name...">
+            </div>
+            
+            <!-- pagination size selection -->
+            <div class="page-size-wrapper">
+                <label for="page-size">Sector Size:</label>
+                <select id="page-size">
+                    <option value="10">10 per page</option>
+                    <option value="20" selected>20 per page</option>
+                    <option value="50">50 per page</option>
+                    <option value="100">100 per page</option>
+                    <option value="all">All Targets</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- table wrapper for responsive overflow -->
+        <div class="table-container">
+             <table>
+                <thead id="head">
+                </thead>
+                <tbody>
+                </tbody>
+             </table>
+        </div>
+
+        <!-- pagination navigation -->
+        <div class="pagination-footer">
+            <button id="prev" class="btn-nav">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                Prev
+            </button>
+            <span id="page-info" class="page-status">Page 1</span>
+            <button id="next" class="btn-nav">
+                Next
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
 
     <!-- scripts -->
     <script type="module" src="./js/main.js"></script>

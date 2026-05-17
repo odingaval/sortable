@@ -1,26 +1,8 @@
-import { state } from "../state.js";
 import { columns, getHeroValue } from "./utils.js";
+import { openModal } from "./modal.js";
+import { state } from "../state.js";
 
-/**
- * Returns the sort indicator arrow for a column.
- * Shows ▲ for ascending, ▼ for descending on the active sort column.
- *
- * @param {string} columnKey - The column key to check.
- * @returns {string} - The arrow string or empty string.
- */
-function getSortIndicator(columnKey) {
-    if (state.sortColumn !== columnKey) return "";
-    return state.sortDirection === "asc" ? " ▲" : " ▼";
-}
-
-/**
- * Renders clickable table headers with sort indicators.
- * Clicking a header sets state.sortColumn and toggles state.sortDirection
- * on consecutive clicks, then re-renders.
- *
- * @param {Function} render - The render callback to call after sort change.
- */
-export function renderHeaders(render) {
+export function renderHeaders() {
     const thead = document.getElementById("head");
 
     thead.innerHTML = "";
@@ -28,19 +10,19 @@ export function renderHeaders(render) {
     const row = document.createElement("tr");
     columns.forEach(column => {
         const th = document.createElement("th");
-        th.textContent = column.label + getSortIndicator(column.key);
-        th.style.cursor = "pointer";
+        th.textContent = column.label;
+        th.dataset.key = column.key;
 
-        th.addEventListener("click", () => {
-            if (state.sortColumn === column.key) {
-                state.sortDirection = state.sortDirection === "asc" ? "desc" : "asc";
-            } else {
-                state.sortColumn = column.key;
-                state.sortDirection = "asc";
+        // Icon column is not sortable
+        if (column.key !== "image") {
+            th.classList.add("sortable");
+
+            // If this is the active sorted column, add indicators
+            if (column.key === state.sortColumn) {
+                th.classList.add("sort-active");
+                th.classList.add(`sort-${state.sortDirection}`);
             }
-            state.currentPage = 1;
-            render();
-        });
+        }
 
         row.appendChild(th);
     });
@@ -52,6 +34,9 @@ export function renderRows(heroes) {
     tbody.innerHTML = "";
     heroes.forEach(hero => {
         const tr = document.createElement("tr");
+        tr.addEventListener("click", () => {
+            openModal(hero);
+        });
         columns.forEach(column => {
             const td = document.createElement("td");
             const value = getHeroValue(hero, column.key);
@@ -65,6 +50,11 @@ export function renderRows(heroes) {
         `;
             } else {
                 td.textContent = value || "-";
+
+                // Add dynamic alignment classes for standards-compliant styling
+                if (column.key === "alignment" && value) {
+                    td.classList.add(`alignment-${value.toLowerCase()}`);
+                }
             }
             tr.appendChild(td);
         });

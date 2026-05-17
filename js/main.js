@@ -2,6 +2,7 @@ import { state } from "./state.js";
 import { fetchHeroes } from "./helper_functions/fetchData.js";
 import { paginateData } from "./helper_functions/paginateData.js";
 import { sortHeroes } from "./helper_functions/sortData.js";
+import { setupModal } from "./helper_functions/modal.js";
 import {
   filterHeroes,
   setupSearch
@@ -38,7 +39,7 @@ function render() {
   const filteredHeroes = filterHeroes();
   const sortedHeroes = sortHeroes(filteredHeroes);
   const chunk = paginateData(sortedHeroes, state.pageSize, state.currentPage);
-  renderHeaders(render);
+  renderHeaders();
   renderRows(chunk);
   updatePaginationUI(filteredHeroes);
 }
@@ -65,10 +66,31 @@ function setupEventListeners() {
     state.currentPage = 1;
     render();
   });
+
+  // Table header click event listener for sorting (event delegation)
+  document.getElementById("head").addEventListener("click", (e) => {
+    const th = e.target.closest("th");
+    if (!th || !th.classList.contains("sortable")) return;
+
+    const key = th.dataset.key;
+    if (!key) return;
+
+    if (state.sortColumn === key) {
+      state.sortDirection = state.sortDirection === "asc" ? "desc" : "asc";
+    } else {
+      state.sortColumn = key;
+      state.sortDirection = "asc";
+    }
+
+    state.currentPage = 1;
+    render();
+  });
 }
 
 async function init() {
   state.heroes = await fetchHeroes();
+  setupModal();
+  renderHeaders();
   setupSearch(render);
   setupEventListeners();
   render();
