@@ -2,6 +2,7 @@ export const columns = [
   { key: "image", label: "Icon" },
   { key: "name", label: "Name" },
   { key: "fullName", label: "Full Name" },
+  {key: "weight", label: "Weight"},
   { key: "birthPlace", label: "Place of Birth" },
   { key: "alignment", label: "Alignment" }
 ];
