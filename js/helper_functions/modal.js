@@ -6,14 +6,16 @@ export function renderModal() {
     document.querySelector("#modal-body");
   modalBody.innerHTML = `
 
-    <img
-      src="${hero.images.lg}"
-      alt="${hero.name}"
-    >
+    <div class="hero-image-panel">
+        <img
+        src="${hero.images.lg}"
+        alt="${hero.name}"
+        >
 
-    <h2>${hero.name}</h2>
+        <h2 class="hero-name">${hero.name}</h2>
+    </div>
 
-    <h3>Appearance</h3>
+    <h2 class="hero-section-title">Appearance</h2>
 
     <p>
       <strong>Race:</strong>
@@ -35,36 +37,37 @@ export function renderModal() {
       ${hero.appearance.weight[1]}
     </p>
 
-    <h3>Powerstats</h3>
-    <div class="powerstats">
-    <p>
+    <h2 class="hero-section-title">Powerstats</h2>
+    <div class="hero-info-panel">
+
+    <p class="hero-stat-label">
       Intelligence:
-      ${hero.powerstats.intelligence}
+      <span class="hero-stat-value">${hero.powerstats.intelligence}</span>
     </p>
 
-    <p>
+    <p class="hero-stat-label">
       Strength:
-      ${hero.powerstats.strength}
+      <span class="hero-stat-value">${hero.powerstats.strength}</span>
     </p>
 
-    <p>
+    <p class="hero-stat-label">
       Speed:
-      ${hero.powerstats.speed}
+      <span class="hero-stat-value">${hero.powerstats.speed}</span>
     </p>
 
-    <p>
+    <p class="hero-stat-label">
       Durability:
-      ${hero.powerstats.durability}
+      <span class="hero-stat-value">${hero.powerstats.durability}</span>
     </p>
 
-    <p>
+    <p class="hero-stat-label">
       Power:
-      ${hero.powerstats.power}
+      <span class="hero-stat-value">${hero.powerstats.power}</span>
     </p>
 
-    <p>
+    <p class="hero-stat-label">
       Combat:
-      ${hero.powerstats.combat}
+      <span class="hero-stat-value">${hero.powerstats.combat}</span>
     </p>
   </div>`;
 }
