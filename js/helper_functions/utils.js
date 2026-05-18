@@ -2,7 +2,16 @@ export const columns = [
   { key: "image", label: "Icon" },
   { key: "name", label: "Name" },
   { key: "fullName", label: "Full Name" },
-  {key: "weight", label: "Weight"},
+  { key: "intelligence", label: "Intelligence" },
+  { key: "strength", label: "Strength" },
+  { key: "speed", label: "Speed" },
+  { key: "durability", label: "Durability" },
+  { key: "power", label: "Power" },
+  { key: "combat", label: "Combat" },
+  { key: "race", label: "Race" },
+  { key: "gender", label: "Gender" },
+  { key: "height", label: "Height" },
+  { key: "weight", label: "Weight" },
   { key: "birthPlace", label: "Place of Birth" },
   { key: "alignment", label: "Alignment" }
 ];
